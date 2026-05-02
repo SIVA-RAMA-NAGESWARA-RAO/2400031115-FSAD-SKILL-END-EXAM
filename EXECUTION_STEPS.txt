@@ -1,0 +1,116 @@
+====================================================================
+HIBERNATE HQL PROJECT - EXECUTION STEPS IN ECLIPSE
+====================================================================
+
+STEP 1: INSTALL MYSQL (IF NOT INSTALLED)
+-----------------------------------------
+1. Download MySQL from: https://dev.mysql.com/downloads/installer/
+2. Install MySQL Server and MySQL Workbench
+3. During installation, set root password as "root"
+4. Start MySQL Server
+
+STEP 2: CREATE DATABASE
+-----------------------
+1. Open MySQL Workbench or Command Prompt
+2. Login: mysql -u root -p
+3. Enter password: root
+4. Run command: CREATE DATABASE fsadendexam;
+5. Verify: SHOW DATABASES;
+
+STEP 3: IMPORT PROJECT IN ECLIPSE
+----------------------------------
+1. Open Eclipse IDE
+2. Go to: File → Import → Maven → Existing Maven Projects
+3. Click "Browse" and select the "HibernateHQLProject" folder
+4. Click "Finish"
+5. Wait for Maven to download all dependencies (check bottom-right progress)
+
+STEP 4: UPDATE MAVEN PROJECT (IMPORTANT!)
+------------------------------------------
+1. Right-click on project → Maven → Update Project
+2. Check "Force Update of Snapshots/Releases"
+3. Click OK
+4. Wait for dependencies to download
+
+STEP 5: CONFIGURE DATABASE CONNECTION
+--------------------------------------
+1. Open: src/main/resources/hibernate.cfg.xml
+2. Check these properties:
+   - Database URL: jdbc:mysql://localhost:3306/fsadendexam
+   - Username: root
+   - Password: root
+3. If your MySQL password is different, update it
+
+STEP 6: RUN THE PROJECT
+-----------------------
+1. Open: ClientDemo.java
+2. Right-click on file → Run As → Java Application
+3. Check Console for output
+
+EXPECTED OUTPUT:
+----------------
+Hibernate: insert into payment (date, name, status) values (?, ?, ?)
+Hibernate: insert into payment (date, name, status) values (?, ?, ?)
+Hibernate: insert into payment (date, name, status) values (?, ?, ?)
+Records Inserted Successfully
+Hibernate: delete from payment where id=?
+Record Deleted Successfully. Rows affected: 1
+
+STEP 7: VERIFY IN DATABASE
+---------------------------
+1. Open MySQL Workbench
+2. Run: USE fsadendexam;
+3. Run: SELECT * FROM payment;
+4. You should see 2 records (3 inserted, 1 deleted)
+
+====================================================================
+TROUBLESHOOTING
+====================================================================
+
+ERROR 1: "Access denied for user 'root'@'localhost'"
+SOLUTION: Update password in hibernate.cfg.xml
+
+ERROR 2: "Unknown database 'fsadendexam'"
+SOLUTION: Create database manually in MySQL
+
+ERROR 3: "Cannot find symbol" errors
+SOLUTION: Right-click project → Maven → Update Project
+
+ERROR 4: "ClassNotFoundException: com.mysql.cj.jdbc.Driver"
+SOLUTION: Check internet connection, Maven will download automatically
+
+ERROR 5: Build path errors
+SOLUTION: Right-click project → Properties → Java Build Path → Libraries
+         → Add Library → JRE System Library
+
+====================================================================
+ALTERNATIVE: RUN WITHOUT ECLIPSE (COMMAND LINE)
+====================================================================
+
+1. Open Command Prompt in project folder
+2. Run: mvn clean install
+3. Run: mvn exec:java -Dexec.mainClass="com.klef.fsad.exam.ClientDemo"
+
+====================================================================
+PROJECT STRUCTURE
+====================================================================
+
+HibernateHQLProject/
+├── src/main/java/com/klef/fsad/exam/
+│   ├── Payment.java          (Entity Class)
+│   └── ClientDemo.java       (Main Class with HQL)
+├── src/main/resources/
+│   └── hibernate.cfg.xml     (Hibernate Configuration)
+└── pom.xml                   (Maven Dependencies)
+
+====================================================================
+FOR EXAM: WHAT TO WRITE
+====================================================================
+
+✅ Package: com.klef.fsad.exam
+✅ Database: fsadendexam
+✅ Entity: Payment (id, name, date, status)
+✅ Operations: Insert using persistent object, Delete using HQL with named parameter
+✅ Configuration: hibernate.cfg.xml with MySQL connection
+
+====================================================================
